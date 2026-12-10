@@ -1,0 +1,23 @@
+@use '../abstracts/variables' as * ;
+
+.filter  {
+    padding: 0.625rem 1.25rem;
+    color: $color-text;
+    background-color: $color-surface;  
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;  
+    font-family: $font-body;
+    font-size: 0.9735rem;
+    font-weight: 500; 
+    cursor: pointer;
+    transition: background $transition, border-color $transition;
+
+    &:hover {
+        border-color: $color-primary;
+    }
+
+    &--active {
+        background: $color-primary;
+        border-color: $color-primary;
+    }
+}

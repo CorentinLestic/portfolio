@@ -1,107 +1,286 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Corentin – Développeur web</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script src="assets/js/main.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Aller au contenu</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corentin – Développeur web</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
 
-  <header class="header">
-    <nav class="navbar" aria-label="Navigation principale">
-      <a class="navbar__logo" href="#accueil" aria-label="Corentin, retour à l'accueil">Corentin</a>
+    <header class="header">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a
+          class="navbar__logo"
+          href="#accueil"
+          aria-label="Corentin, retour à l'accueil"
+          >Corentin</a
+        >
 
-      <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-menu" aria-label="Ouvrir le menu">
-        <span class="navbar__toggle-bar"></span>
-        <span class="navbar__toggle-bar"></span>
-        <span class="navbar__toggle-bar"></span>
-      </button>
+        <button
+          class="navbar__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+          aria-label="Ouvrir le menu"
+        >
+          <span class="navbar__toggle-bar"></span>
+          <span class="navbar__toggle-bar"></span>
+          <span class="navbar__toggle-bar"></span>
+        </button>
 
-      <div class="navbar__menu" id="navbar-menu">
-        <ul class="navbar__list">
-          <li class="navbar__item"><a class="navbar__link" href="#accueil">Accueil</a></li>
-          <li class="navbar__item"><a class="navbar__link" href="#a-propos">À propos</a></li>
-          <li class="navbar__item"><a class="navbar__link" href="#projets">Projets</a></li>
-          <li class="navbar__item"><a class="navbar__link" href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="accueil" aria-labelledby="hero-title">
-      <div class="hero__inner">
-        <div class="hero__content">
-          <p class="hero__eyebrow">Étudiant en Bachelor Chef de Projet développement d'ia et data</p>
-          <h1 class="hero__title" id="hero-title">
-            Développeur web <span class="hero__title-accent">créatif</span>
-          </h1>
-          <p class="hero__text">
-            Je suis Corentin, étudiant en développement web à La Manu. Je conçois
-            des sites propres, accessibles et pensés pour ceux qui les utilisent.
-          </p>
-
-          <p class="hero__status">
-            <span class="hero__status-dot" aria-hidden="true"></span>
-            À la recherche d'une alternance
-          </p>
-
-          
-          
-          
-          <ul class="hero__socials" aria-label="Mes réseaux">
-            <li>
-              <a class="hero__social" href="https://github.com/Corentin60128" target="_blank" rel="noopener noreferrer" aria-label="GitHub (nouvel onglet)">
-                <i class="ri-github-fill hero__social-icon" aria-hidden="true"></i>
-              </a>
+        <div class="navbar__menu" id="navbar-menu">
+          <ul class="navbar__list">
+            <li class="navbar__item">
+              <a class="navbar__link" href="#accueil">Accueil</a>
             </li>
-            <li>
-              <a class="hero__social" href="https://www.linkedin.com/in/ton-profil/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)">
-                <i class="ri-linkedin-box-fill hero__social-icon" aria-hidden="true"></i>
-              </a>
+            <li class="navbar__item">
+              <a class="navbar__link" href="#a-propos">À propos</a>
             </li>
-            <li>
-              <a class="hero__social" href="mailto:ton-email@gmail.com" aria-label="M'envoyer un e-mail">
-                <i class="ri-mail-fill hero__social-icon" aria-hidden="true"></i>
-              </a>
+            <li class="navbar__item">
+              <a class="navbar__link" href="#projets">Projets</a>
+            </li>
+            <li class="navbar__item">
+              <a class="navbar__link" href="#contact">Contact</a>
             </li>
           </ul>
         </div>
-        
-        <div class="hero__media">
-          <img class="hero__photo" src="assets/img/corentin.jpg" alt="Portrait de Corentin" width="480" height="600">
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="accueil" aria-labelledby="hero-title">
+        <div class="hero__inner">
+          <div class="hero__content">
+            <p class="hero__eyebrow">
+              Étudiant en Bachelor Chef de Projet développement d'ia et data
+            </p>
+            <h1 class="hero__title" id="hero-title">
+              Développeur web <span class="hero__title-accent">créatif</span>
+            </h1>
+            <p class="hero__text">
+              Je suis Corentin, étudiant en développement web à La Manu. Je
+              conçois des sites propres, accessibles et pensés pour ceux qui les
+              utilisent.
+            </p>
+
+            <p class="hero__status">
+              <span class="hero__status-dot" aria-hidden="true"></span>
+              À la recherche d'une alternance
+            </p>
+
+            <ul class="hero__socials" aria-label="Mes réseaux">
+              <li>
+                <a
+                  class="hero__social"
+                  href="https://github.com/Corentin60128"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub (nouvel onglet)"
+                >
+                  <i
+                    class="ri-github-fill hero__social-icon"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="hero__social"
+                  href="https://www.linkedin.com/in/ton-profil/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn (nouvel onglet)"
+                >
+                  <i
+                    class="ri-linkedin-box-fill hero__social-icon"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="hero__social"
+                  href="mailto:ton-email@gmail.com"
+                  aria-label="M'envoyer un e-mail"
+                >
+                  <i
+                    class="ri-mail-fill hero__social-icon"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero__media">
+            <img
+              class="hero__photo"
+              src="assets/img/corentin.jpg"
+              alt="Portrait de Corentin"
+              width="480"
+              height="600"
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
       <div class="tech-band">
-      <div class="tech-band__track">
-        <ul class="tech-band__group" aria-label="Technologies">
-          <li class="tech-band__item">PHP</li>
-          <li class="tech-band__item">JavaScript</li>
-          <li class="tech-band__item">Java</li>
-          <li class="tech-band__item">SCSS</li>
-          <li class="tech-band__item">WordPress</li>
-          <li class="tech-band__item">Git</li>
-        </ul>
+        <div class="tech-band__track">
+          <ul class="tech-band__group" aria-label="Technologies">
+            <li class="tech-band__item">PHP</li>
+            <li class="tech-band__item">JavaScript</li>
+            <li class="tech-band__item">Java</li>
+            <li class="tech-band__item">SCSS</li>
+            <li class="tech-band__item">WordPress</li>
+            <li class="tech-band__item">Git</li>
+          </ul>
 
-       
-        <ul class="tech-band__group" aria-label="Technologies">
-          <li class="tech-band__item">PHP</li>
-          <li class="tech-band__item">JavaScript</li>
-          <li class="tech-band__item">Java</li>
-          <li class="tech-band__item">SCSS</li>
-          <li class="tech-band__item">WordPress</li>
-          <li class="tech-band__item">Git</li>
-        </ul>
+          <ul class="tech-band__group" aria-label="Technologies">
+            <li class="tech-band__item">PHP</li>
+            <li class="tech-band__item">JavaScript</li>
+            <li class="tech-band__item">Java</li>
+            <li class="tech-band__item">SCSS</li>
+            <li class="tech-band__item">WordPress</li>
+            <li class="tech-band__item">Git</li>
+          </ul>
+        </div>
       </div>
-    </div>
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="projects__inner">
+          <p class="projects__eyebrow">Projets</p>
+          <h2 class="projects__title" id="projects-title">Mes réalisations</h2>
 
+          <div
+            class="projects__filters"
+            role="group"
+            aria-label="Filtrer les projets"
+          >
+            <button
+              class="filter filter--active"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              Tous
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="dev"
+              aria-pressed="false"
+            >
+              Développement
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="design"
+              aria-pressed="false"
+            >
+              Design
+            </button>
+          </div>
 
+          <ul class="projects__grid">
+            <li class="project-card project-card--featured" data-category="dev">
+              <div class="project-card__media">
+                <img
+                  class="project-card__image"
+                  src="assets/img/base-nautique-loeuilly.jpg"
+                  alt="Capture du site de la Base Nautique de Loeuilly"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                />
+              </div>
 
+              <div class="project-card__body">
+                <p class="project-card__category">Site web</p>
+                <h3 class="project-card__title">Base Nautique de Loeuilly</h3>
+                <p class="project-card__text">
+                  Refonte et amélioration du site d'une base nautique
+                </p>
+                <ul class="project-card__tags">
+                  <li class="project-card__tag">WordPress</li>
+                  <li class="project-card__tag">Divi</li>
+                </ul>
+                <a href="#" class="project-card__link">Voir le projet</a>
+              </div>
+            </li>
 
-  </main>
+            <!-- Carte design à remplacer par ton vrai projet -->
+            <li class="project-card" data-category="design">
+              <div class="project-card__media">
+                <img
+                  class="project-card__image"
+                  src="assets/img/projet-design.jpg"
+                  alt="Capture du projet de design"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="project-card__body">
+                <p class="project-card__category">Design</p>
+                <h3 class="project-card__title">Base Nautique de Loeuilly</h3>
+                <p class="project-card__text">
+                  Refonte et amélioration du site d'une base nautique
+                </p>
+                <ul class="project-card__tags">
+                  <li class="project-card__tag">WordPress</li>
+                  <li class="project-card__tag">Divi</li>
+                </ul>
+                <a href="#" class="project-card__link">Voir le projet</a>
+              </div>
+            </li>
+
+            <!-- Carte dev à remplacer par ton vrai projet -->
+            <li class="project-card" data-category="dev">
+              <div class="project-card__media">
+                <img
+                  class="project-card__image"
+                  src="assets/img/projet-dev.jpg"
+                  alt="Capture du projet de développement"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="project-card__body">
+                <p class="project-card__category">Développement</p>
+                <h3 class="project-card__title">Projet à compléter</h3>
+                <p class="project-card__text">
+                  Ajoute ici la description de ton projet
+                </p>
+                <ul class="project-card__tags">
+                  <li class="project-card__tag">JavaScript</li>
+                  <li class="project-card__tag">Git</li>
+                </ul>
+                <a href="#" class="project-card__link">Voir le projet</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <a
+        class="cv-tab"
+        href="assets/docs/CV coco.pdf"
+        download
+        aria-label="Télécharger mon CV"
+      >
+        <i class="ri-download-2-line cv-tab__icon" aria-hidden="true"></i>
+        <span class="cv-tab__label">Télécharger mon CV</span>
+      </a>
+    </main>
+  </body>
+</html>
