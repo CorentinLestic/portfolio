@@ -1,0 +1,60 @@
+@use "../abstracts/variables" as *;
+
+.footer {
+    padding: $space-md $space-sm;
+    border-top: 1px solid $color-border;
+
+    @media (min-width: $breakpoint-md) {
+        padding-bottom: $space-md;
+    }
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $space-sm;
+        max-width: $container;
+        margin-inline: auto;
+
+        @media (min-width: $breakpoint-md) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    &__copy {
+        margin: 0;
+        color: $color-text-muted;
+        font-family: $font-body;
+        font-size: 0.875rem;
+    }
+
+    &__links {
+        display: flex;
+        gap: $space-md;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $color-text;
+        font-family: $font-body;
+        font-size: 0.9375rem;
+        text-decoration: none;
+        transition: color $transition;
+
+        &:hover,
+        &:focus-visible{
+            color: $color-primary;
+        }
+    }
+
+    &__icon {
+        font-size: 24px;
+    }
+
+}
