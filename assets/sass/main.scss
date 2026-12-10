@@ -2,8 +2,15 @@
 @use 'abstracts/mixins';
 @use 'base/reset';
 
-
 @use 'layout/header';
-@use 'layout/hero';
 @use 'module/navbar';
-@use 'module/tech'
+// @use 'module/cv-tab';
+@use 'layout/hero';
+@use 'layout/projects';
+@use 'module/cards';
+
+
+
+
+
+@use 'module/tech';
