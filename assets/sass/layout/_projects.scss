@@ -1,4 +1,4 @@
-@use '../abstracts/variables' as * ;
+@use '../abstracts/variables' as *;
 
 .projects {
     padding: $space-xl $space-sm;
@@ -19,7 +19,7 @@
         font-family: $font-body;
         font-size: 0.875rem;
         font-weight: 500;
-        letter-spacing: 0.08rem;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
     }
 
@@ -27,11 +27,11 @@
         margin: 0;
         color: $color-text;
         font-family: $font-body;
-        font-size: clamp(2rem, 6vw, 20.75rem );
-        line-height: 1,1;
+        font-size: clamp(2rem, 6vw, 2.75rem);
+        line-height: 1.1;
     }
 
-    &__filtre {
+    &__filters {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -50,8 +50,7 @@
         text-align: left;
 
         @media (min-width: $breakpoint-md) {
-            grid-template-columns: repeat(3 minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
-
 }

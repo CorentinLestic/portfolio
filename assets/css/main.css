@@ -1,3 +1,4 @@
+@charset "UTF-8";
 *,
 *::before,
 *::after {
@@ -187,6 +188,77 @@ a {
 }
 .navbar__toggle[aria-expanded=true] .navbar__toggle-bar:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
+}
+
+.cv-tab {
+  position: fixed;
+  top: 15%;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem 1rem 1rem;
+  background: #121212;
+  color: #f4f4f5;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid #2a2a2a;
+  border-right: none;
+  border-radius: 999px 0 0 999px;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
+  transform: translate(calc(100% - 40px), -50%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+}
+.cv-tab__icon {
+  font-size: 1.2rem;
+  transition: transform 0.4s;
+}
+.cv-tab:hover, .cv-tab:focus-visible {
+  transform: translate(0, -50%);
+  background: #a95cf8;
+  color: #000;
+}
+.cv-tab:hover .cv-tab__icon, .cv-tab:focus-visible .cv-tab__icon {
+  transform: translateY(3px);
+}
+@media (max-width: 48rem), (hover: none) {
+  .cv-tab {
+    top: auto;
+    bottom: 1.5rem;
+    right: 1rem;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+    border: 1px solid #2a2a2a;
+    border-radius: 50%;
+    transform: none;
+  }
+  .cv-tab:hover, .cv-tab:focus-visible {
+    transform: none;
+    background: #a95cf8;
+    color: #000;
+  }
+  .cv-tab .cv-tab__icon {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .cv-tab .cv-tab__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-tab, .cv-tab__icon {
+    transition: none;
+  }
 }
 
 .hero {
@@ -380,17 +452,17 @@ a {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.08rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .projects__title {
   margin: 0;
   color: #f4f4f5;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: clamp(2rem, 6vw, 20.75rem);
-  line-height: 1, 1;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.1;
 }
-.projects__filtre {
+.projects__filters {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -409,7 +481,7 @@ a {
 }
 @media (min-width: 48rem) {
   .projects__grid {
-    grid-template-columns: repeat(3 minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -419,23 +491,154 @@ a {
   overflow: hidden;
   background: #121212;
   border: 1px solid #2a2a2a;
-  border-radius: 999px;
+  border-radius: 1.25rem;
   transform: scale(var(--scale, 1));
-  transition: transform 0.15s ease-out, box-shadow 0.2s;
+  transition: transform 0.15s ease-out, box-shadow 0.2s, border-color 0.2s;
 }
 .project-card[hidden] {
   display: none;
 }
-.project-card:hover {
+.project-card:hover, .project-card:focus-within {
+  --image-zoom: 1.06;
+  --arrow-shift: 6px;
   z-index: 1;
   transform: translate(-4px, -4px) scale(var(--scale, 1));
+  border-color: #a95cf8;
   box-shadow: 4px 4px 0 color-mix(in srgb, #a95cf8 90%, transparent), 8px 8px 0 color-mix(in srgb, #a95cf8 55%, transparent), 12px 12px 0 color-mix(in srgb, #a95cf8 25%, transparent);
 }
 @media (min-width: 48rem) {
-  .project-card--feature {
+  .project-card--featured {
     grid-column: span 2;
     flex-direction: row;
   }
+  .project-card--featured .project-card__media {
+    flex: none;
+    width: 46%;
+    aspect-ratio: auto;
+    min-height: 17.5rem;
+  }
+  .project-card--featured .project-card__body {
+    justify-content: center;
+  }
+  .project-card--featured .project-card__title {
+    font-size: 1.625rem;
+  }
+}
+.project-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  background: repeating-linear-gradient(135deg, #000 0 12px, #121212 12px 24px);
+}
+.project-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #121212, transparent 40%);
+  pointer-events: none;
+}
+.project-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: transparent;
+  object-fit: cover;
+  transform: scale(var(--image-zoom, 1));
+  transition: transform 0.4s ease-out;
+}
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+.project-card__category {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  color: #a95cf8;
+  background: color-mix(in srgb, #a95cf8 15%, transparent);
+  border-radius: 999px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.project-card__title {
+  margin: 0;
+  color: #f4f4f5;
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.project-card__text {
+  margin: 0;
+  color: #a1a1aa;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-card__tag {
+  padding: 0.25rem 0.75rem;
+  color: #a1a1aa;
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.8125rem;
+}
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: #a95cf8;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+}
+.project-card__link::after {
+  content: "→";
+  transform: translateX(var(--arrow-shift, 0));
+  transition: transform 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+  .project-card:hover, .project-card:focus-within {
+    transform: scale(var(--scale, 1));
+  }
+}
+
+.filter {
+  padding: 0.625rem 1.25rem;
+  color: #f4f4f5;
+  background-color: #121212;
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9735rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.filter:hover {
+  border-color: #a95cf8;
+}
+.filter--active {
+  background: #a95cf8;
+  border-color: #a95cf8;
 }
 
 .tech-band {

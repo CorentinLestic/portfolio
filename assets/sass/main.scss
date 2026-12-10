@@ -4,13 +4,9 @@
 
 @use 'layout/header';
 @use 'module/navbar';
-// @use 'module/cv-tab';
+ @use 'module/cv-tabs';
 @use 'layout/hero';
 @use 'layout/projects';
 @use 'module/cards';
-
-
-
-
-
+@use 'module/filter';
 @use 'module/tech';

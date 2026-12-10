@@ -1,35 +1,178 @@
-@use '../abstracts/variables' as *;
+@use "../abstracts/variables" as *;
 
+// Carte projet
+// --scale : modifiée par le JS (dégradé de taille au survol)
+// --image-zoom et --arrow-shift : modifiées par le survol de la carte,
+// lues par __image et __link (le parent ne cible pas ses enfants)
 .project-card {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transform: scale(var(--scale, 1));
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.2s,
+    border-color 0.2s;
+
+  // sans cette règle, display:flex ci-dessus l'emporte sur l'attribut hidden
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover,
+  &:focus-within {
+    --image-zoom: 1.06;
+    --arrow-shift: 6px;
+
+    z-index: 1; // passe au-dessus des cartes voisines
+    transform: translate(-4px, -4px) scale(var(--scale, 1));
+    border-color: $color-primary;
+
+    // ombre en dégradé : 3 couches violettes de plus en plus claires
+    box-shadow:
+      4px 4px 0 color-mix(in srgb, #{$color-primary} 90%, transparent),
+      8px 8px 0 color-mix(in srgb, #{$color-primary} 55%, transparent),
+      12px 12px 0 color-mix(in srgb, #{$color-primary} 25%, transparent);
+  }
+
+  // Grande carte (projet mis en avant : "featured": true dans le JSON)
+  &--featured {
+    @media (min-width: $breakpoint-md) {
+      grid-column: span 2;
+      flex-direction: row;
+
+      .project-card__media {
+        flex: none;
+        width: 46%;
+        aspect-ratio: auto;
+        min-height: 17.5rem;
+      }
+
+      .project-card__body {
+        justify-content: center;
+      }
+
+      .project-card__title {
+        font-size: 1.625rem;
+      }
+    }
+  }
+
+  // Zone image : un motif rayé s'affiche si la photo manque ou charge encore
+  &__media {
+    position: relative;
     overflow: hidden;
-    background: $color-surface;
+    aspect-ratio: 16 / 10;
+    background: repeating-linear-gradient(
+      135deg,
+      $color-bg 0 12px,
+      $color-surface 12px 24px
+    );
+
+    // fondu : le bas de l'image se fond dans le corps de la carte
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, $color-surface, transparent 40%);
+      pointer-events: none;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: transparent; // cache le texte alternatif si l'image est introuvable
+    object-fit: cover;
+    transform: scale(var(--image-zoom, 1));
+    transition: transform 0.4s ease-out;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: $space-md;
+  }
+
+  &__category {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    color: $color-primary;
+    background: color-mix(in srgb, #{$color-primary} 15%, transparent);
+    border-radius: $radius-pill;
+    font-family: $font-body;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    color: $color-text;
+    font-family: $font-display;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  &__text {
+    margin: 0;
+    color: $color-text-muted;
+    font-family: $font-body;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tag {
+    padding: 0.25rem 0.75rem;
+    color: $color-text-muted;
     border: 1px solid $color-border;
     border-radius: $radius-pill;
-    transform: scale(var(--scale, 1));
-    transition: transform 0.15s ease-out, box-shadow 0.2s;
+    font-family: $font-body;
+    font-size: 0.8125rem;
+  }
 
-    &[hidden] {
-        display: none;
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: $color-primary;
+    font-family: $font-body;
+    font-weight: 600;
+    text-decoration: none;
+
+    // la flèche avance quand la carte est survolée
+    &::after {
+      content: "→";
+      transform: translateX(var(--arrow-shift, 0));
+      transition: transform 0.2s;
     }
+  }
 
-    &:hover {
-        z-index: 1;
-        transform: translate(-4px, -4px) scale(var(--scale, 1));
-        box-shadow:
-        4px 4px 0 color-mix(in srgb, #{$color-primary} 90%, transparent),
-        8px 8px 0 color-mix(in srgb, #{$color-primary} 55%, transparent),
-        12px 12px 0 color-mix(in srgb, #{$color-primary} 25%, transparent);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: scale(var(--scale, 1));
     }
-
-    &--feature {
-        @media (min-width: $breakpoint-md) {
-            grid-column: span 2;
-            flex-direction: row;
-            
-        }
-    }
-
-
+  }
 }
